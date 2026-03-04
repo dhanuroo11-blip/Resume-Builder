@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Form -->
+        <aside class="editor-section">
+            <div class="header">
+                <h1>Resume Builder</h1>
+                <p>Fill in your details to generate a professional resume.</p>
+            </div>
+
+            <form id="resume-form" onsubmit="event.preventDefault(); window.generateResume();">
+                <!-- Template Selection -->
+                <section class="form-section">
+                    <h2>Template Style</h2>
+                    <div class="form-group">
+                        <select id="template-select" class="template-dropdown" onchange="window.changeTemplate()">
+                            <option value="template-classic">Classic (Clean & Professional)</option>
+                            <option value="template-modern">Modern (Accent Colors)</option>
+                            <option value="template-executive">Executive (Traditional & Elegant)</option>
+                            <option value="template-creative">Creative (Bold & Vibrant)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- 1. Personal Information -->
+                <section class="form-section">
+                    <h2>1. Personal Information</h2>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="E.g. Jane Doe">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="(123) 456-7890">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required placeholder="jane@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn / Portfolio Link</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/janedoe">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="City, State, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="summary">Profile Summary *</label>
+                        <textarea id="summary" required rows="3"
+                            placeholder="A brief summary of your professional background and goals..."></textarea>
+                    </div>
+                </section>
+
+                <!-- 2. Education -->
+                <section class="form-section">
+                    <h2>2. Education</h2>
+                    <div id="education-container">
+                        <div class="education-block">
+                            <div class="form-group">
+                                <label>College / School Name *</label>
+                                <input type="text" class="edu-college" required placeholder="University of Technology">
+                            </div>
+                            <div class="form-group">
+                                <label>Degree / Course *</label>
+                                <input type="text" class="edu-degree" required placeholder="B.S. in Computer Science">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Year / Expected *</label>
+                                    <input type="text" class="edu-year" required placeholder="2024">
+                                </div>
+                                <div class="form-group">
+                                    <label>CGPA / Percentage</label>
+                                    <input type="text" class="edu-cgpa" placeholder="3.8 / 95%">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary btn-small" onclick="window.addEducation()">+ Add Another
+                        Education</button>
+                </section>
+
+                <!-- 3. Skills -->
+                <section class="form-section">
+                    <h2>3. Skills</h2>
+                    <div class="form-group">
+                        <label for="techSkills">Technical Skills (Comma separated) *</label>
+                        <textarea id="techSkills" required rows="2"
+                            placeholder="Java, HTML, CSS, JavaScript..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="softSkills">Soft Skills (Comma separated)</label>
+                        <textarea id="softSkills" rows="2"
+                            placeholder="Communication, Teamwork, Leadership..."></textarea>
+                    </div>
+                </section>
+
+                <!-- 4. Projects -->
+                <section class="form-section">
+                    <h2>4. Projects</h2>
+                    <div class="form-group">
+                        <label for="projTitle">Project Title</label>
+                        <input type="text" id="projTitle" placeholder="E-commerce Web App">
+                    </div>
+                    <div class="form-group">
+                        <label for="projTech">Technologies Used</label>
+                        <input type="text" id="projTech" placeholder="React, Node.js, MongoDB">
+                    </div>
+                    <div class="form-group">
+                        <label for="projDesc">Project Description</label>
+                        <textarea id="projDesc" rows="3"
+                            placeholder="Describe your project, your role, and the impact..."></textarea>
+                    </div>
+                </section>
+
+                <!-- 5. Experience -->
+                <section class="form-section">
+                    <h2>5. Experience (Optional)</h2>
+                    <div class="form-group">
+                        <label for="expCompany">Company Name</label>
+                        <input type="text" id="expCompany" placeholder="Tech Solutions Inc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="expRole">Role</label>
+                        <input type="text" id="expRole" placeholder="Software Engineering Intern">
+                    </div>
+                    <div class="form-group">
+                        <label for="expDuration">Duration</label>
+                        <input type="text" id="expDuration" placeholder="Jun 2023 - Aug 2023">
+                    </div>
+                    <div class="form-group">
+                        <label for="expDesc">Work Description</label>
+                        <textarea id="expDesc" rows="3"
+                            placeholder="Describe your responsibilities and achievements..."></textarea>
+                    </div>
+                </section>
+
+                <!-- 6. Certifications -->
+                <section class="form-section">
+                    <h2>6. Certifications (Optional)</h2>
+                    <div class="form-group">
+                        <label for="certName">Certification Name</label>
+                        <input type="text" id="certName" placeholder="AWS Certified Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="certPlatform">Platform</label>
+                        <input type="text" id="certPlatform" placeholder="Coursera, NPTEL, Udemy">
+                    </div>
+                </section>
+
+                <!-- 7. Achievements -->
+                <section class="form-section">
+                    <h2>7. Achievements / Activities (Optional)</h2>
+                    <div class="form-group">
+                        <textarea id="achievements" rows="3"
+                            placeholder="Won 1st place in Hackathon, President of Coding Club..."></textarea>
+                    </div>
+                </section>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-primary">Generate Resume</button>
+                    <button type="button" class="btn-secondary" id="downloadBtn" onclick="window.print()" disabled>
+                        Download PDF
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Preview Section -->
+        <main class="preview-section">
+            <div class="paper" id="resume-document">
+                <div id="placeholder-message" class="placeholder-message">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2>Your Resume Preview</h2>
+                    <p>Fill out the form and click "Generate Resume" to see your professional resume formatting here.
+                    </p>
+                </div>
+
+                <div id="resume-content" class="hidden">
+                    <header class="resume-header">
+                        <h1 id="out-name">Name</h1>
+                        <div class="contact-info">
+                            <span id="out-phone">Phone</span> •
+                            <span id="out-email">Email</span>
+                            <span id="out-linkedin-separator"> • </span>
+                            <a id="out-linkedin" target="_blank" href="#">LinkedIn</a>
+                            <span id="out-address-separator"> • </span>
+                            <span id="out-address">Address</span>
+                        </div>
+                    </header>
+
+                    <div class="resume-body">
+                        <!-- Summary -->
+                        <section class="resume-section">
+                            <p id="out-summary" class="summary-text"></p>
+                        </section>
+
+                        <!-- Education -->
+                        <section class="resume-section" id="section-education">
+                            <h3 class="section-title">Education</h3>
+                            <div id="out-education-container">
+                                <!-- Dynamic Education Blocks Will Go Here -->
+                            </div>
+                        </section>
+
+                        <!-- Experience -->
+                        <section class="resume-section" id="section-experience">
+                            <h3 class="section-title">Experience</h3>
+                            <div class="entry">
+                                <div class="entry-header">
+                                    <strong id="out-expRole" class="entry-title">Role</strong>
+                                    <span id="out-expDuration" class="entry-date">Duration</span>
+                                </div>
+                                <div class="entry-subheader">
+                                    <span id="out-expCompany">Company</span>
+                                </div>
+                                <ul class="bullet-list" id="out-expDesc"></ul>
+                            </div>
+                        </section>
+
+                        <!-- Projects -->
+                        <section class="resume-section" id="section-projects">
+                            <h3 class="section-title">Projects</h3>
+                            <div class="entry">
+                                <div class="entry-header">
+                                    <strong id="out-projTitle" class="entry-title">Project</strong>
+                                    <span id="out-projTech" class="entry-date tech-text">Tech</span>
+                                </div>
+                                <ul class="bullet-list" id="out-projDesc"></ul>
+                            </div>
+                        </section>
+
+                        <!-- Skills -->
+                        <section class="resume-section">
+                            <h3 class="section-title">Skills</h3>
+                            <div class="skills-container">
+                                <div class="skill-category">
+                                    <strong>Technical:</strong>
+                                    <span id="out-techSkills"></span>
+                                </div>
+                                <div class="skill-category" id="group-softSkills">
+                                    <strong>Soft Skills:</strong>
+                                    <span id="out-softSkills"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Certifications -->
+                        <section class="resume-section" id="section-certifications">
+                            <h3 class="section-title">Certifications</h3>
+                            <div class="entry inline-entry">
+                                <strong id="out-certName">Cert Name</strong>
+                                <span class="platform-text"> — <span id="out-certPlatform">Platform</span></span>
+                            </div>
+                        </section>
+
+                        <!-- Achievements -->
+                        <section class="resume-section" id="section-achievements">
+                            <h3 class="section-title">Achievements & Activities</h3>
+                            <ul class="bullet-list" id="out-achievements"></ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
